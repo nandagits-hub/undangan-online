@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undangan Pernikahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Cormorant+Garamond:ital@1&family=Mulish:wght@400;600&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#5b3640;--ivory:#fbf3f0;--brass:#dcae98;--sage:#f0ded9}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:15px/1.6 Mulish,sans-serif;color:var(--pine);background:#3a2029}
+main,#cover{max-width:480px;margin:auto}
+main{height:100vh;height:100dvh;overflow:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--ivory)}
+main.open{overflow-y:auto}
+section{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;padding:24px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.15}
+h1{font-size:3.2rem}h2{font-size:2rem}h3{font-size:1.6rem}
+.belah{position:relative;isolation:isolate;justify-content:flex-end;color:#fff;padding-bottom:5vh;background:var(--pine)}
+.belah::before,.belah::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:50%;background-size:auto,cover;background-repeat:no-repeat}
+.belah::before{left:0;background-image:linear-gradient(#0000 52%,#3a2029ee 80%),var(--kiri);background-position:center,left top}
+.belah::after{right:0;background-image:linear-gradient(#0000 52%,#3a2029ee 80%),var(--kanan);background-position:center,right top}
+.gambar{background:var(--bg) center/cover no-repeat;flex:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000),linear-gradient(#0000,#000 18%,#000 82%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000),linear-gradient(#0000,#000 18%,#000 82%,#0000);mask-composite:intersect}
+#cover{position:fixed;inset:0;z-index:2;transition:transform .9s ease}
+#cover.hide{transform:translateY(-100%);visibility:hidden;transition:transform .9s ease,visibility 0s .9s}
+#tamu{font-size:1.8rem}
+button,.btn{font:600 14px Mulish,sans-serif;background:var(--brass);color:#3a2029;border:0;border-radius:99px;padding:12px 26px;cursor:pointer;text-decoration:none}
+.foto{width:auto;height:21vh;aspect-ratio:3/4;border-radius:99px 99px 8px 8px;background:var(--bg) center/cover,var(--sage);border:1px solid var(--brass);outline:1px solid var(--brass);outline-offset:5px;flex:none;margin-top:6px}
+.gelap{background:var(--pine);color:var(--ivory)}
+.arab{font:1.6rem/2.2 Amiri,serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.blur{position:relative;isolation:isolate;overflow:hidden}
+.blur::before{content:"";position:absolute;inset:-24px;z-index:-1;background:linear-gradient(var(--ov),var(--ov)),var(--bg) center/cover;filter:blur(7px)}
+#cover h1{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);white-space:pre-line;font-size:2.6rem;text-shadow:0 2px 12px #000a}
+#titik{position:fixed;z-index:1;top:50%;right:max(4px,calc(50% - 236px));transform:translateY(-50%);display:flex;flex-direction:column}
+#titik button{width:20px;height:20px;padding:0;background:none;display:grid;place-items:center}
+#titik button::after{content:"";width:8px;height:8px;border-radius:9px;background:#fff9;box-shadow:0 0 3px #000b;transition:height .3s}
+#titik button[aria-current=true]::after{height:18px;background:var(--brass)}
+#geser{position:fixed;z-index:1;bottom:calc(4px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;font-size:11px;color:#fff;background:#3a2029b3;border-radius:99px;padding:2px 12px;pointer-events:none;animation:naik 1.6s ease-in-out infinite}
+@keyframes naik{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){#geser{animation:none}}
+section{padding-bottom:42px}
+main h1.pasangan{font-size:2.6rem}
+.mempelai{gap:1vh;padding-top:14px}
+.mempelai p{font-size:13px;line-height:1.45}
+.mempelai .foto{height:18vh}
+.mempelai h3{font-size:1.45rem}
+#cover small{font-size:11px;opacity:.8}
+body{font:500 17px/1.5 'Cormorant Garamond',serif}
+h1,h3,main h2:not(.tanggal){font-family:'Great Vibes',cursive;font-weight:400}
+#cover h1{font-size:4rem;line-height:1}
+main h1.pasangan{font-size:3.5rem}
+main h2:not(.tanggal){font-size:3rem}
+h3{font-size:2.1rem}
+.mempelai h3{font-size:2rem;line-height:1.1}
+.mempelai p{font-size:15px;line-height:1.35}
+.hias{color:var(--brass);font-size:22px;line-height:1;display:flex;align-items:center;gap:10px}
+.hias::before,.hias::after{content:"";width:56px;height:1px;background:currentColor}
+.ayat{position:relative;padding-inline:34px;background:radial-gradient(circle at 50% 30%,#7a4a56,var(--pine))}
+.ayat::before{content:"";position:absolute;inset:14px;border:1px solid var(--brass);border-radius:50% 50% 12px 12px/120px 120px 12px 12px;pointer-events:none}
+.ayat p:not(.arab){font-style:italic;font-size:16px}
+.ayat h3{font:600 1.1rem 'Cormorant Garamond',serif}
+.gelap.blur{gap:.7vh;padding-top:10px}
+.gelap.blur h1.pasangan{font-size:3rem}
+.belah::before,.belah::after{width:58%}
+.belah::after{-webkit-mask-image:linear-gradient(90deg,#0000,#000 28%);mask-image:linear-gradient(90deg,#0000,#000 28%)}
+.belah::before,.belah::after{top:-6px}
+.tgl{display:flex;align-items:center;gap:14px;font-size:1.3rem;font-weight:600;text-shadow:0 2px 8px #000c}
+.tgl span+span{border-left:1px solid var(--brass);padding-left:14px}
+.tgl b{font-size:3.2rem;line-height:1;color:#fff}
+</style>
+<meta property="og:title" content="Undangan Pernikahan Rizky &amp; Aisyah">
+<meta property="og:description" content="Minggu, 14 Februari 2027. Kami mengundang Anda untuk hadir dan memberikan doa restu.">
+<meta property="og:image" content="https://undangansia.com/foto/og.jpg">
+</head>
+<body>
+<div id="cover">
+<section class="belah" style="height:100%">
+  <p>Undangan Pernikahan</p>
+  <h1 class="pasangan"></h1>
+  <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+  <h3 id="tamu">Tamu Undangan</h3>
+  <button id="buka">Buka undangan</button>
+  <small>Mohon maaf bila ada kesalahan penulisan nama atau gelar</small>
+</section>
+</div>
+
+<main inert>
+<section class="belah">
+  <h1 class="pasangan"></h1>
+  <p class="tanggal"></p>
+  <a class="btn" id="gcal" target="_blank" rel="noopener">Simpan ke Google Calendar</a>
+  <a id="ics" download="pernikahan.ics" style="color:#fff">Simpan ke kalender iPhone/lainnya</a>
+</section>
+
+<section class="mempelai">
+  <p><b>Assalamu’alaikum Warahmatullahi Wabarakatuh</b></p>
+  <p>Dengan memohon rahmat Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+  <div class="foto" data-foto="pria"></div>
+  <div><h3 id="pria"></h3><p id="ortuPria"></p></div>
+  <h3>&amp;</h3>
+  <div class="foto" data-foto="wanita"></div>
+  <div><h3 id="wanita"></h3><p id="ortuWanita"></p></div>
+</section>
+
+<section class="gelap ayat">
+  <p class="arab" dir="rtl" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+  <p>“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</p>
+  <div class="hias" aria-hidden="true">❦</div>
+  <h3>QS. Ar-Rum: 21</h3>
+</section>
+
+<section class="blur" data-foto="acara" style="--ov:#fbf3f0c4">
+  <div class="gambar" data-foto="acara" style="aspect-ratio:1610/1020;width:min(100% + 48px,40vh)"></div>
+  <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada:</p>
+  <h2 class="tanggal"></h2>
+  <p id="jam"></p>
+  <h3 id="tempat"></h3>
+  <p id="alamat"></p>
+  <a class="btn" id="peta" target="_blank" rel="noopener">Buka peta lokasi</a>
+</section>
+
+<section class="gelap blur" data-foto="penutup" style="--ov:#3a2029b3">
+  <div class="gambar" data-foto="penutup" style="aspect-ratio:1669/1400;width:min(100% + 48px,38vh)"></div>
+  <h2>Terima kasih</h2><div class="hias" aria-hidden="true">❦</div>
+  <p>Kehadiran dan doa restu Anda adalah kebahagiaan bagi kami dan keluarga.</p>
+  <p><b>Wassalamu’alaikum Warahmatullahi Wabarakatuh</b></p>
+  <p>Kami yang berbahagia,</p>
+  <h1 class="pasangan"></h1>
+</section>
+</main>
+<nav id="titik" aria-label="Posisi halaman"></nav>
+<div id="geser">Geser ke atas ↑</div>
+
+<script>
+// ===== UBAH DATA DI SINI =====
+const D={
+  pria:"Rizky Pratama", panggilanPria:"Rizky",
+  ortuPria:"Putra dari Bapak Ahmad Pratama & Ibu Siti Aminah",
+  wanita:"Aisyah Putri", panggilanWanita:"Aisyah",
+  ortuWanita:"Putri dari Bapak Hendra Wijaya & Ibu Dewi Lestari",
+  mulai:"2027-02-14T09:00:00+07:00",
+  selesai:"2027-02-14T13:00:00+07:00",
+  jam:"Pukul 09.00 – 13.00 WIB",
+  tempat:"Gedung Serbaguna Melati",
+  alamat:"Jl. Melati No. 10, Bandung"
+};
+// =============================
+const $=id=>document.getElementById(id);
+const all=(s,f)=>document.querySelectorAll(s).forEach(f);
+const root=location.protocol==="file:"?"":location.hostname.endsWith(".github.io")?"/"+location.pathname.split("/")[1]+"/":"/";
+const judul=D.panggilanPria+" & "+D.panggilanWanita;
+document.title="Pernikahan "+judul;
+all(".pasangan",e=>e.textContent=judul);
+all(".tanggal",e=>e.textContent=new Date(D.mulai).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Jakarta"}));
+["pria","wanita","ortuPria","ortuWanita","jam","tempat","alamat"].forEach(k=>$(k).textContent=D[k]);
+all("[data-foto]",e=>e.style.setProperty("--bg",`url("${root}foto/${e.dataset.foto}.jpg")`));
+
+// Nama tamu: /budi-santoso atau ?to=Budi+Santoso
+let nama=new URLSearchParams(location.search).get("to");
+if(!nama && root){
+  const s=location.pathname.slice(root.length).split("/").filter(Boolean).pop()||"";
+  if(s && !/\.html?$/i.test(s)){
+    try{nama=decodeURIComponent(s)}catch{nama=s}
+    nama=nama.replace(/-/g," ").replace(/(^|\s)\S/g,c=>c.toUpperCase());
+  }
+}
+if(nama)$("tamu").textContent=nama;
+
+all(".belah",e=>["kiri","kanan"].forEach(n=>e.style.setProperty("--"+n,`url("${root}foto/${n}.jpg")`)));
+document.querySelector("#cover h1").textContent=[D.panggilanPria,"&",D.panggilanWanita].join("\n");
+const hal=[...document.querySelectorAll("main section")];
+const titik=hal.map((h,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Halaman "+(i+1));b.onclick=()=>h.scrollIntoView({behavior:"smooth"});$("titik").appendChild(b);return b});
+const amati=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=hal.indexOf(e.target);titik.forEach((b,i)=>b.setAttribute("aria-current",i===n));$("geser").hidden=n===hal.length-1}),{root:document.querySelector("main"),threshold:.6});
+hal.forEach(h=>amati.observe(h));
+{const e=document.querySelector("main .belah .tanggal"),f=o=>new Date(D.mulai).toLocaleDateString("id-ID",{...o,timeZone:"Asia/Jakarta"});e.className="tgl";e.innerHTML=`<span>${f({weekday:"long"})}</span><span><b>${f({day:"numeric"})}</b></span><span>${f({month:"long"})}<br>${f({year:"numeric"})}</span>`}
+$("buka").onclick=()=>{$("cover").classList.add("hide");document.querySelector("main").classList.add("open");document.querySelector("main").inert=false};
+
+const t=s=>new Date(s).toISOString().replace(/[-:]|\.\d{3}/g,"");
+const lokasi=D.tempat+", "+D.alamat;
+$("gcal").href="https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:"Pernikahan "+judul,dates:t(D.mulai)+"/"+t(D.selesai),location:lokasi});
+const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//undangan//ID","BEGIN:VEVENT","UID:nikah-"+t(D.mulai),"DTSTAMP:"+t(D.mulai),"DTSTART:"+t(D.mulai),"DTEND:"+t(D.selesai),"SUMMARY:Pernikahan "+judul,"LOCATION:"+lokasi.replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+$("ics").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
+$("peta").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(lokasi);
+</script>
+</body>
+</html>
