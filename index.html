@@ -461,6 +461,121 @@
         animation: none
       }
     }
+    .ucapan {
+      background: var(--sage)
+    }
+
+    .ucapan input,
+    .ucapan textarea {
+      width: 100%;
+      font: 500 16px 'Cormorant Garamond', serif;
+      padding: 10px 14px;
+      border: 1px solid var(--brass);
+      border-radius: 12px;
+      background: #fffc;
+      color: var(--pine)
+    }
+
+    .ucapan textarea {
+      height: 19vh;
+      resize: none
+    }
+
+    .kartu {
+      width: 100%;
+      border: 1px solid var(--brass);
+      border-radius: 14px;
+      padding: 12px;
+      background: #ffffff14;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .kartu b {
+      font-size: 1.6rem;
+      letter-spacing: .06em;
+      line-height: 1.2
+    }
+
+    .kartu button {
+      margin-top: 6px;
+      font-size: 13px;
+      padding: 7px 18px
+    }
+
+    .ucapan {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      justify-content: flex-start;
+      gap: 1vh;
+      padding-top: 22px
+    }
+
+    .ucapan h2 {
+      font-size: 2.3rem !important;
+      line-height: 1.1
+    }
+
+    .ucapan p {
+      font-size: 15px;
+      line-height: 1.3
+    }
+
+    .ucapan textarea {
+      height: 11vh !important;
+      min-height: 64px
+    }
+
+    #uWA {
+      background: none;
+      color: var(--pine);
+      text-decoration: underline;
+      padding: 0;
+      font-size: 13px
+    }
+
+    #uDaftar {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      font-size: 15px
+    }
+
+    #uDaftar[hidden] {
+      display: none
+    }
+
+    .wish {
+      background: #fffc;
+      border-left: 3px solid var(--brass);
+      border-radius: 8px;
+      padding: 7px 12px;
+      line-height: 1.3;
+      flex: none
+    }
+
+    .wish b {
+      display: block;
+      font-size: 16px
+    }
+
+    .wish p {
+      margin: 2px 0;
+      font-size: 15px
+    }
+
+    .wish small {
+      opacity: .6;
+      font-size: 12px
+    }
   </style>
   <meta property="og:title" content="Undangan Pernikahan Akbar &amp; Lisa">
   <meta property="og:description"
@@ -526,6 +641,25 @@
       <a class="btn" id="peta" target="_blank" rel="noopener">Buka peta lokasi</a>
     </section>
 
+    <section class="ucapan">
+      <h2>Ucapan &amp; Doa</h2>
+      <p>Kirimkan ucapan dan doa terbaik Anda untuk kedua mempelai.</p>
+      <input id="uNama" placeholder="Nama Anda" maxlength="60" autocomplete="name">
+      <textarea id="uPesan" placeholder="Tulis ucapan dan doa di sini..." maxlength="300"></textarea>
+      <input id="uWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button id="uKirim">Kirim lewat WhatsApp</button>
+      <button id="uWA" hidden>atau kirim lewat WhatsApp</button>
+      <div id="uDaftar" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="gelap">
+      <h2>Tanda Kasih</h2>
+      <div class="hias" aria-hidden="true">❦</div>
+      <p>Doa restu Anda adalah hadiah terindah bagi kami. Namun bila Anda ingin memberikan tanda kasih, dapat melalui:
+      </p>
+      <div id="rekening" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
+    </section>
+
     <section class="gelap blur" data-foto="penutup" style="--ov:#3a2029b3">
       <div class="gambar" data-foto="penutup" style="aspect-ratio:1669/1400;width:min(100% + 48px,38vh)"></div>
       <h2>Terima kasih</h2>
@@ -551,7 +685,14 @@
       selesai: "2027-02-14T13:00:00+07:00",
       jam: "Pukul 09.00 – 13.00 WIB",
       tempat: "Rumah Mempelai Wanita",
-      alamat: "Perumahan Nusantara Lebah Siung, Sukasada, Blok H-6, Singaraja"
+      alamat: "Perumahan Nusantara Lebah Siung, Sukasada, Blok H-6, Singaraja",
+      koordinat: "-8.1420178,115.0665009", // lintang,bujur (dari Google Maps)
+      wa: "6281234567890", // nomor WhatsApp penerima ucapan, awali 62 tanpa + atau 0
+      sheet: "https://script.google.com/macros/s/AKfycbwTfBBIzIqI3Z-WfGBYc49oE8YClbxKWERtJLOlq2vXen6U2y0axQnVxocodr4txm9c/exec", // URL Web App Google Apps Script (lihat apps-script/PANDUAN.md); kosong = hanya lewat WhatsApp
+      rekening: [
+        { bank: "BCA", no: "1234567890", nama: "Rizky Pratama" },
+        { bank: "DANA", no: "081234567890", nama: "Aisyah Putri" }
+      ]
     };
     // =============================
     const $ = id => document.getElementById(id);
@@ -585,11 +726,12 @@
     $("buka").onclick = () => { $("cover").classList.add("hide"); document.querySelector("main").classList.add("open"); document.querySelector("main").inert = false };
 
     const t = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g, "");
-    const lokasi = "-8,1420410" + ", " + "115,0665076";
+    const lokasi = D.tempat + ", " + D.alamat;
     $("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: "Pernikahan " + judul, dates: t(D.mulai) + "/" + t(D.selesai), location: lokasi });
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//undangan//ID", "BEGIN:VEVENT", "UID:nikah-" + t(D.mulai), "DTSTAMP:" + t(D.mulai), "DTSTART:" + t(D.mulai), "DTEND:" + t(D.selesai), "SUMMARY:Pernikahan " + judul, "LOCATION:" + lokasi.replace(/,/g, "\\,"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     $("ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-    $("peta").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(lokasi);
+    $("peta").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(D.koordinat);
+
     // Musik latar: ganti file musik/lagu.mp3 dengan lagu pilihan Anda
     {
       const m = $("musik"), t = $("lagu"); m.src = root + "musik/lagu.mp3"; let jalan = false;
@@ -598,6 +740,49 @@
       t.onclick = () => { jalan = m.paused; m.paused ? m.play().catch(() => { }) : m.pause() };
       $("buka").addEventListener("click", () => { jalan = true; m.play().catch(() => { }) });
       document.addEventListener("visibilitychange", () => { if (document.hidden) { jalan = !m.paused; m.pause() } else if (jalan) m.play().catch(() => { }) });
+    }
+
+    // Ucapan lewat WhatsApp dan tanda kasih
+    {
+      const n = $("tamu").textContent; if (n !== "Tamu Undangan") $("uNama").value = n;
+      const kirimWA = (a, p) => window.open("https://wa.me/" + D.wa + "?text=" + encodeURIComponent("Ucapan untuk " + judul + "\n\n" + p + "\n\n— " + a), "_blank");
+      const tb = $("uKirim"), daftar = $("uDaftar");
+      if (D.sheet) tb.textContent = "Kirim ucapan";
+      const label = tb.textContent, info = t => { tb.textContent = t; setTimeout(() => tb.textContent = label, 2200) };
+      const baca = () => { const a = $("uNama").value.trim(), p = $("uPesan").value.trim(); return a && p ? [a, p] : null };
+      const tampil = (w, awal) => {
+        if (daftar.dataset.k) { daftar.textContent = ""; delete daftar.dataset.k }
+        const e = document.createElement("div"), b = document.createElement("b"), p = document.createElement("p"), s = document.createElement("small");
+        e.className = "wish"; b.textContent = w.n; p.textContent = w.u; s.textContent = new Date(w.t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+        e.append(b, p, s); awal ? daftar.prepend(e) : daftar.append(e)
+      };
+      const teks = t => { daftar.textContent = t; daftar.dataset.k = 1 };
+      if (D.sheet) {
+        $("uWA").hidden = false; daftar.hidden = false; teks("Memuat ucapan...");
+        fetch(D.sheet).then(r => r.json()).then(j => { if (!j.data.length) return teks("Belum ada ucapan. Jadilah yang pertama!"); daftar.textContent = ""; delete daftar.dataset.k; j.data.forEach(w => tampil(w)) }).catch(() => teks("Ucapan belum dapat dimuat."));
+        $("uWA").onclick = () => { const v = baca(); v ? kirimWA(...v) : info("Isi nama dan ucapan dulu ya") }
+      }
+      tb.onclick = async () => {
+        const v = baca(); if (!v) return info("Isi nama dan ucapan dulu ya");
+        if (!D.sheet) return kirimWA(...v);
+        let last = 0; try { last = +localStorage.getItem("ucapan") || 0 } catch { }
+        if (Date.now() - last < 30000) return info("Tunggu sebentar ya");
+        tb.disabled = true; tb.textContent = "Mengirim...";
+        try {
+          await fetch(D.sheet, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ nama: v[0], ucapan: v[1], web: $("uWeb").value }) });
+          try { localStorage.setItem("ucapan", Date.now()) } catch { }
+          tampil({ n: v[0], u: v[1], t: Date.now() }, true); $("uPesan").value = ""; tb.disabled = false; info("Terima kasih! Terkirim ✓")
+        }
+        catch { tb.disabled = false; info("Gagal mengirim, coba lagi") }
+      };
+      D.rekening.forEach(r => {
+        const k = document.createElement("div"); k.className = "kartu";
+        k.innerHTML = `<span>${r.bank}</span><b>${r.no}</b><span>a.n. ${r.nama}</span><button>Salin nomor</button>`;
+        const b = k.querySelector("button"); b.onclick = async () => {
+          try { await navigator.clipboard.writeText(r.no) } catch { const t = document.createElement("textarea"); t.value = r.no; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove() }
+          b.textContent = "Tersalin ✓"; setTimeout(() => b.textContent = "Salin nomor", 1800)
+        }; $("rekening").appendChild(k)
+      })
     }
   </script>
 </body>
