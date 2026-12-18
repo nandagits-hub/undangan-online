@@ -585,7 +585,7 @@
     $("buka").onclick = () => { $("cover").classList.add("hide"); document.querySelector("main").classList.add("open"); document.querySelector("main").inert = false };
 
     const t = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g, "");
-    const lokasi = D.tempat + ", " + D.alamat;
+    const lokasi = "-8,1420410" + ", " + "115,0665076";
     $("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: "Pernikahan " + judul, dates: t(D.mulai) + "/" + t(D.selesai), location: lokasi });
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//undangan//ID", "BEGIN:VEVENT", "UID:nikah-" + t(D.mulai), "DTSTAMP:" + t(D.mulai), "DTSTART:" + t(D.mulai), "DTEND:" + t(D.selesai), "SUMMARY:Pernikahan " + judul, "LOCATION:" + lokasi.replace(/,/g, "\\,"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     $("ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
